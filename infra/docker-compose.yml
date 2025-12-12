@@ -1,0 +1,48 @@
+version: '3.9'
+
+services:
+  backend-gateway:
+    build: ../backend-gateway
+    ports:
+      - '4000:4000'
+    environment:
+      - NODE_ENV=development
+      - JWT_SECRET=CHANGE_ME_IN_PRODUCTION
+      - DATABASE_URL=postgresql://braintwin:braintwin@postgres:5432/braintwin?schema=public
+    depends_on:
+      - postgres
+
+  emergency-routing-service:
+    build: ../emergency-routing-service
+    ports:
+      - '5001:5001'
+
+  eeg-stream-service:
+    build: ../eeg-stream-service
+    ports:
+      - '8001:8001'
+
+  seizure-prediction-service:
+    build: ../seizure-prediction-service
+    ports:
+      - '8002:8002'
+
+  xai-service:
+    build: ../xai-service
+    ports:
+      - '8003:8003'
+
+  postgres:
+    image: postgres:15-alpine
+    restart: unless-stopped
+    environment:
+      - POSTGRES_USER=braintwin
+      - POSTGRES_PASSWORD=braintwin
+      - POSTGRES_DB=braintwin
+    ports:
+      - '5432:5432'
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+
+volumes:
+  postgres-data:

@@ -1,0 +1,159 @@
+.container {
+  background: linear-gradient(135deg, #0d1117 0%, #161b22 100%);
+  border-radius: 12px;
+  padding: 20px;
+  color: #e6edf3;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.header h3 {
+  margin: 0;
+  font-size: 1.1rem;
+  color: #58a6ff;
+}
+
+.controls {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.controls button {
+  background: #21262d;
+  border: 1px solid #30363d;
+  color: #e6edf3;
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: all 0.2s;
+}
+
+.controls button:hover {
+  background: #30363d;
+  border-color: #58a6ff;
+}
+
+.zoomLevel {
+  font-size: 0.85rem;
+  color: #8b949e;
+  min-width: 50px;
+  text-align: right;
+}
+
+.viewerArea {
+  position: relative;
+  width: 512px;
+  height: 512px;
+  margin: 0 auto;
+  background: #000;
+  border-radius: 8px;
+  overflow: hidden;
+  cursor: grab;
+}
+
+.viewerArea:active {
+  cursor: grabbing;
+}
+
+.mriCanvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.overlayCanvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+}
+
+.sliceNav {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.sliceNav label {
+  font-size: 0.9rem;
+  color: #8b949e;
+}
+
+.sliceSlider {
+  width: 100%;
+  max-width: 400px;
+  height: 8px;
+  -webkit-appearance: none;
+  appearance: none;
+  background: #21262d;
+  border-radius: 4px;
+  outline: none;
+}
+
+.sliceSlider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  background: #58a6ff;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.sliceSlider::-webkit-slider-thumb:hover {
+  transform: scale(1.2);
+}
+
+.sliceSlider::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  background: #58a6ff;
+  border-radius: 50%;
+  cursor: pointer;
+  border: none;
+}
+
+.sliceInfo {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px;
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid #30363d;
+}
+
+.infoItem {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 12px;
+  background: #21262d;
+  border-radius: 6px;
+  font-size: 0.85rem;
+}
+
+.infoItem span {
+  color: #8b949e;
+}
+
+.infoItem strong {
+  color: #e6edf3;
+  text-transform: capitalize;
+}
+
+.noData {
+  text-align: center;
+  padding: 60px 20px;
+  color: #8b949e;
+  font-size: 1rem;
+}

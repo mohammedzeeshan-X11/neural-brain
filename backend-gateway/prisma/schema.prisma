@@ -1,0 +1,58 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String   @id @default(uuid())
+  email        String   @unique
+  passwordHash String
+  role         String
+  createdAt    DateTime @default(now())
+}
+
+model Patient {
+  id        String             @id @default(uuid())
+  name      String
+  age       Int
+  gender    String
+  language  String
+  createdAt DateTime           @default(now())
+  contacts  EmergencyContact[]
+  studies   EEGStudy[]
+  alerts    Alert[]
+}
+
+model EmergencyContact {
+  id        String  @id @default(uuid())
+  patientId String
+  patient   Patient @relation(fields: [patientId], references: [id], onDelete: Cascade)
+  name      String
+  phone     String
+  relation  String
+}
+
+model EEGStudy {
+  id         String   @id @default(uuid())
+  patientId  String
+  patient    Patient  @relation(fields: [patientId], references: [id], onDelete: Cascade)
+  startTime  DateTime @default(now())
+  endTime    DateTime?
+  maxRisk    Float    @default(0)
+  alertCount Int      @default(0)
+  createdAt  DateTime @default(now())
+}
+
+model Alert {
+  id        String   @id @default(uuid())
+  patientId String
+  patient   Patient  @relation(fields: [patientId], references: [id], onDelete: Cascade)
+  severity  String
+  message   String
+  createdAt DateTime @default(now())
+  resolved  Boolean  @default(false)
+}
